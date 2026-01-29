@@ -1,0 +1,78 @@
+Movie
+-------------------------
+- movieId : String
+- name : String
+
+
+CinemaHall
+-------------------------
+- cinemaId : String
+- name : String
+- city : String
+
+
+Screen
+-------------------------
+- screenId : String
+- capacity : int
+
+
+<<abstract>> Seat
+-------------------------
+- seatId : String
+- status : SeatStatus
++ book() : boolean
++ getPrice() : double
+
+
+NormalSeat
+-------------------------
++ getPrice() : double
+
+
+PremiumSeat
+-------------------------
++ getPrice() : double
+
+
+Show
+-------------------------
+- showId : String
+- movieId : String
+- screenId : String
+- seats : List<Seat>
+
+
+Booking
+-------------------------
+- bookingId : String
+- show : Show
+- seats : List<Seat>
+- status : BookingStatus
+
+
+PaymentStrategy <<interface>>
+-------------------------
++ pay(amount : double) : boolean
+
+
+CreditCardPayment
+-------------------------
++ pay(amount : double) : boolean
+
+
+ShowRepository
+-------------------------
++ findByMovie(movieId) : List<Show>
+
+
+ScreenRepository
+-------------------------
++ findCinemaByScreen(screenId) : String
+
+
+BookingService
+-------------------------
++ bookSeats(show, seats, payment) : Booking
+
+

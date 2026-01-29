@@ -1,0 +1,82 @@
++------------------+
+|    Producer      |
++------------------+
+| - producerId     |
+| - producerName   |
++------------------+
+| + sendMessage()  |
++--------──▷-------+
+         uses
+          |
+          |
++-----------------------------+
+|        QueueManager         |
+|        <<Singleton>>        |
++-----------------------------+
+| - queues : ConcurrentHashMap|
++-----------------------------+
+| + createQueue()             |
+| + subscribe()               |
+| + unsubscribe()             |
+| + addMessage()              |
+| + poll()                    |
++-----------◆-----------------+
+            | owns
+            |
+            |
+        +--------------------+
+        |        Queue       |
+        +--------------------+
+        | - queueId          |
+        | - queueName        |
+        | - messages : BQ    |
+        | - consumers : BQ   |
+        +--------------------+
+        | + addMessage()     |
+        | + subscribe()      |
+        | + unsubscribe()    |
+        | + poll()           |
+        +------◇---------◇--+
+               |         |
+               |         |
+     aggregates|         |aggregates
+               |         |
++------------------+   +------------------+
+|     Consumer     |   |     Message      |
++------------------+   +------------------+
+| - consumerId     |   | - messageId      |
+| - consumerName   |   | - payload        |
++------------------+   +------------------+
+| + receiveMessage()|
+| + acknowledge()   |
++---------──▷-------+
+          uses
+           |
+           |
++----------------------------+
+|      ConsumerManager       |
++----------------------------+
+| - consumers : CHM          |
++----------------------------+
+| + registerConsumer()       |
+| + receiveMessage()         |
++-------------──▷------------+
+              |
+              |
++----------------------------+
+|   MessageTransaction       |
++----------------------------+
+| - transactionId            |
+| - message                  |
+| - queueName                |
+| - consumerName             |
+| - status                   |
++----------------------------+
+
++------------------+
+|  MessageStatus   |
++------------------+
+| SUCCESS          |
+| FAILED           |
+| IN_PROGRESS      |
++------------------+

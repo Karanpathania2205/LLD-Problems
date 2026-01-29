@@ -1,0 +1,27 @@
+User ───────────────▶ Ride ◀────────────── Driver
+                         │                     ▲
+                         │                     │ implements
+                         ▼                     │
+                  RideStatus               RideRequestListener
+
+Ride ─────────────▶ FareCalculationStrategy
+                         ▲
+                         │
+          ┌──────────────┴──────────────┐
+ MiniFareStrategy                XLFareStrategy
+
+RideService ─────────▶ DriverService ─────────▶ Driver
+
+RideService ─────────▶ PaymentStrategy
+                           ▲
+                           │
+                   CreditCardPayment
+
+
+RideService → DriverService → uses
+
+Driver implements RideRequestListener → observer
+
+Ride → FareCalculationStrategy → strategy
+
+RideService → PaymentStrategy → strategy

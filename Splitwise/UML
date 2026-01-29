@@ -1,0 +1,34 @@
+User
+- userId: String
+- name: String
+- email: String
+
+Group
+- groupId: String
+- name: String
+- members: Set<User>
+- expenses: List<Expense>
+
+Expense
+- expenseId: String
+- paidBy: User
+- amount: BigDecimal
+- description: String
+- splits: Map<User, BigDecimal>
+
+SplitStrategy (interface)
++ split(...): Map<User, BigDecimal>
+
+EqualSplitStrategy
+PercentageSplitStrategy
+ExactSplitStrategy
+
+BalanceSheet
+- balances: Map<User, BigDecimal>
++ updateBalance()
+
+ExpenseService
++ addExpense()
+
+SettlementService
++ settle()

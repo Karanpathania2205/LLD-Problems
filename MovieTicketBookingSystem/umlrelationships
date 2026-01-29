@@ -1,0 +1,8 @@
+Movie        1 <--- * Show
+Screen       1 <--- * Show
+Show         1 <--- * Seat
+Seat         <|--- NormalSeat
+Seat         <|--- PremiumSeat
+Booking      * ---> PaymentStrategy
+BookingService ---> Show / Seat
+Repositories ---> Entities

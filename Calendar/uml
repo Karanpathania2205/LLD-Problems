@@ -1,0 +1,89 @@
+@startuml
+
+' =====================
+' ENUMS
+' =====================
+enum MeetingStatus {
+  SCHEDULED
+  CANCELLED
+}
+
+enum NotificationType {
+  MEETING_CREATED
+  MEETING_CANCELLED
+  MEETING_RESCHEDULED
+}
+
+' =====================
+' CORE ENTITIES
+' =====================
+class User {
+  - userId: String
+  - name: String
+  - email: String
+  - calendar: Calendar
+}
+
+class Calendar {
+  - owner: User
+  - meetings: List<Meeting>
+  - lock: ReentrantLock
+  + hasConflict(start, end): boolean
+  + addMeeting(meeting)
+  + removeMeeting(meeting)
+}
+
+class Meeting {
+  - meetingId: String
+  - startTime: LocalDateTime
+  - endTime: LocalDateTime
+  - participants: List<User>
+  - status: MeetingStatus
+  + cancel()
+  + reschedule()
+}
+
+' =====================
+' FACTORY
+' =====================
+class MeetingFactory {
+  + createMeeting(start, end, participants): Meeting
+}
+
+' =====================
+' OBSERVER
+' =====================
+interface MeetingObserver {
+  + notify(meeting, type)
+}
+
+class EmailNotificationObserver {
+  + notify(meeting, type)
+}
+
+' =====================
+' SERVICE
+' =====================
+class MeetingSchedulerService {
+  - observers: List<MeetingObserver>
+  + scheduleMeeting(start, end, participants): Meeting
+  + cancelMeeting(meeting)
+  + rescheduleMeeting(meeting, start, end)
+}
+
+' =====================
+' RELATIONSHIPS
+' =====================
+
+User "1" *-- "1" Calendar : owns
+Calendar "1" -- "*" Meeting : manages
+Meeting "*" -- "*" User : participants
+
+MeetingSchedulerService ..> MeetingFactory : uses
+MeetingSchedulerService o-- MeetingObserver : observes
+EmailNotificationObserver ..|> MeetingObserver
+
+Meeting --> MeetingStatus
+MeetingSchedulerService --> NotificationType
+
+@enduml

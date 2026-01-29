@@ -1,0 +1,37 @@
+                <<abstract>>
+                    Node
+        --------------------------------
+        - name : String
+        - parent : Directory
+        --------------------------------
+        + getSize() : long
+        + delete() : void
+                  ▲
+          ┌───────┴────────┐
+          │                │
+      FileNode          Directory
+----------------     -------------------------
+- content : String    - children : Map<String, Node>
+----------------     -------------------------
++ read()              + addChild(Node)
++ getSize()           + removeChild(String)
++ delete()            + getChild(String)
+                      + listChildren()
+                      + getSize()
+                      + delete()
+
+                uses
+                 |
+                 ▼
+             FileSystem (Singleton)
+------------------------------------------------
+- root : Directory
+- lock : ReadWriteLock
+------------------------------------------------
++ mkdir(path)
++ addFile(path, content)
++ readFile(path)
++ delete(path)
++ getSize(path)
++ ls(path)
+------------------------------------------------

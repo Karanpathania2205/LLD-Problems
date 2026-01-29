@@ -1,0 +1,83 @@
++-------------------+
+|      User         |
++-------------------+
+| userId            |
+| userName          |
+| location          |
++-------------------+
+
+        |
+        | places
+        v
++-------------------+
+|      Order        |
++-------------------+
+| orderId           |
+| status            |
+| createdAt         |
++-------------------+
+| confirm()         |
+| cancel()          |
++-------------------+
+
+        | 1
+        | contains
+        | *
++-------------------+
+|    InventoryItem  |<<abstract>>
++-------------------+
+| itemId            |
+| name              |
+| price             |
+| category          |
++-------------------+
+| getPrice()        |
++-------------------+
+
+        ^
+        |
+        | extends
++-------------------+
+| ReservableItem    |
++-------------------+
+| reserved          |
++-------------------+
+| reserve()         |
+| release()         |
++-------------------+
+
++-------------------+
+|    Warehouse      |
++-------------------+
+| warehouseId       |
+| name              |
+| location          |
++-------------------+
+| addItem()         |
+| removeItem()      |
+| reserveItem()     |
++-------------------+
+
+Warehouse "1" o-- "*" InventoryItem
+Warehouse "1" *-- "1" Location
+
++-------------------+
+| WarehouseManager  |<<Singleton>>
++-------------------+
+| warehouses        |
++-------------------+
+| addWarehouse()    |
+| findNearest()     |
++-------------------+
+
+WarehouseManager "1" o-- "*" Warehouse
+
++-------------------+
+| OrderService      |
++-------------------+
+| placeOrder()      |
++-------------------+
+
+OrderService --> WarehouseManager
+OrderService --> Order
+

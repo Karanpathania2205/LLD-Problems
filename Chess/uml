@@ -1,0 +1,96 @@
++-------------------+
+|      Game         |
++-------------------+
+| - board: Board    |
+| - white: Player   |
+| - black: Player   |
+| - current: Player |
+| - status: GameStatus |
++-------------------+
+| + makeMove(p: Piece, to: Position): void |
++-------------------+
+          |
+          | uses
+          v
++----------------------+
+|  GameRuleEngine      |
++----------------------+
+| + isMoveLegal(g: Game, p: Piece, to: Position): boolean |
+| + isKingInCheck(g: Game, c: PieceColor): boolean |
+| + isCheckMate(g: Game, c: PieceColor): boolean |
+| + isStaleMate(g: Game, c: PieceColor): boolean |
++----------------------+
+
+
++-------------------+
+|      Board        |
++-------------------+
+| - grid: Piece[8][8] |
++-------------------+
+| + getPiece(pos: Position): Piece |
+| + isEmpty(pos: Position): boolean |
+| + isInside(pos: Position): boolean |
+| + movePiece(p: Piece, to: Position): void |
++-------------------+
+
+
++-------------------+
+|      Player       |
++-------------------+
+| - id: String      |
+| - color: PieceColor |
+| - pieces: List<Piece> |
++-------------------+
+| + getPieces(): List<Piece> |
++-------------------+
+
+
++-------------------+
+|    Position       |
++-------------------+
+| - row: int        |
+| - col: int        |
++-------------------+
+
+
+          ▲
+          |
+          | (inheritance)
++---------------------------+
+|        Piece (abstract)   |
++---------------------------+
+| - color: PieceColor       |
+| - position: Position     |
++---------------------------+
+| + getColor(): PieceColor |
+| + getPosition(): Position |
+| + setPosition(p: Position): void |
+| + isValidMove(b: Board, to: Position): boolean |
++---------------------------+
+   ▲     ▲      ▲      ▲      ▲      ▲
+   |     |      |      |      |      |
++-----+ +-----+ +-----+ +-----+ +------+ +------+
+|King | |Queen| |Rook | |Bishop| |Knight| |Pawn |
++-----+ +-----+ +-----+ +------+ +------+ +------+
+| + isValidMove(...) |
++--------------------+
+
+
++-------------------+
+|   <<enum>>        |
+|   PieceColor      |
++-------------------+
+| WHITE             |
+| BLACK             |
++-------------------+
+
+
++-------------------+
+|   <<enum>>        |
+|   GameStatus      |
++-------------------+
+| IN_PROGRESS       |
+| CHECK             |
+| CHECKMATE         |
+| STALEMATE         |
++-------------------+
